@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Baú Premiado</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    text-align: center;
+    padding: 20px;
+}
+.caixa {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 360px;
+    margin: auto;
+}
+h1 {
+    color: orange;
+}
+.botao {
+    background: green;
+    color: #fff;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    width: 100%;
+    margin-top: 10px;
+}
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+.info {
+    margin-top: 10px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="caixa">
+    <h1>🎁 Baú Premiado</h1>
+
+    <p><strong>Bônus novo jogador:</strong> R$ 0,50</p>
+
+    <div class="info">Saldo: R$ <span id="saldo">0.50</span></div>
+    <div class="info">Saque diário: R$ <span id="sacadoHoje">0.00</span> / 60.00</div>
+
+    <button class="botao" onclick="abrirBau()">Abrir baú</button>
+
+    <hr>
+
+    <h3>Cadastro Pix</h3>
+    <input type="text" id="pix" placeholder="Digite sua chave Pix">
+    <select id="banco">
+        <option value="">Selecione o banco</option>
+        <option>PagBank</option>
+        <option>PicPay</option>
+        <option>Mercado Pago</option>
+        <option>Banco do Brasil</option>
+        <option>Nubank</option>
+        <option>Outro banco digital</option>
+    </select>
+
+    <button class="botao" onclick="sacar()">Sacar via Pix</button>
+</div>
+
+<script>
+let saldo = 0.50;
+let limiteDiario = 60.00;
+let sacadoHoje = 0.00;
+
+function atualizarTela() {
+    document.getElementById("saldo").innerText = saldo.toFixed(2);
+    document.getElementById("sacadoHoje").innerText = sacadoHoje.toFixed(2);
+}
+
+function abrirBau() {
+    let ganho = Math.random() * (0.05 - 0.01) + 0.01;
+    saldo += ganho;
+    atualizarTela();
+}
+
+function sacar() {
+    let pix = document.getElementById("pix").value;
+    let banco = document.getElementById("banco").value;
+
+    if (pix === "" || banco === "") {
+        alert("Preencha a chave Pix e selecione o banco.");
+        return;
+    }
+
+    if (saldo <= 0) {
+        alert("Saldo insuficiente.");
+        return;
+    }
+
+    if (sacadoHoje + saldo > limiteDiario) {
+        alert("Limite diário de R$ 60,00 atingido.");
+        return;
+    }
+
+    alert("Assista ao anúncio para liberar o saque.");
+
+    sacadoHoje += saldo;
+
+    alert(
+        "Saque solicitado com sucesso!\n\n" +
+        "Banco: " + banco + "\n" +
+        "Chave Pix: " + pix + "\n" +
+        "Valor: R$ " + saldo.toFixed(2) + "\n\n" +
+        "Pagamento em até 1 minuto."
+    );
+
+    saldo = 0;
+    atualizarTela();
+}
+
+atualizarTela();
+</script>
+
+</body>
+</html>
